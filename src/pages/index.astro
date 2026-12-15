@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro'
+import { getProjects } from '../lib/projects'
+
+const projects = getProjects()
+const base = import.meta.env.BASE_URL
+---
+
+<Base title="Scratch projects" description="Project files for Scratch tutorials.">
+  <section class="lede">
+    <h1>Scratch projects</h1>
+    <p>Tutorials and the files that go with them. Open a project to download its backdrop, costumes, and sounds.</p>
+  </section>
+  {
+    projects.length === 0 ? (
+      <p class="empty">No projects yet. Add a folder under projects/ with a README.md.</p>
+    ) : (
+      <ul class="project-list">
+        {projects.map((project) => (
+          <li>
+            <a class="project-card" href={`${base}${project.slug}/`}>
+              {project.thumbnail ? (
+                <img src={`${base}${project.slug}/${project.thumbnail}`} alt="" />
+              ) : (
+                <div class="thumb-fallback" />
+              )}
+              <div>
+                <h2>{project.title}</h2>
+                <p>{project.description}</p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</Base>

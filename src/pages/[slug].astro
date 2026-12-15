@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro'
+import { formatBytes, getProjects } from '../lib/projects'
+import type { Project } from '../lib/projects'
+
+export function getStaticPaths() {
+  return getProjects().map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }))
+}
+
+interface Props {
+  project: Project
+}
+
+const { project } = Astro.props
+const base = import.meta.env.BASE_URL
+const zipHref = project.zip ? `${base}${project.slug}/${project.zip}` : null
+---
+
+<Base title={project.title} description={project.description}>
+  <a class="back" href={base}>All projects</a>
+  <article class="project-hero">
+    {
+      project.thumbnail && (
+        <img src={`${base}${project.slug}/${project.thumbnail}`} alt={project.title} />
+      )
+    }
+    <h1>{project.title}</h1>
+    <p class="description">{project.description}</p>
+    {
+      zipHref && project.zip && (
+        <a class="download" href={zipHref} download={project.zip}>
+          <strong>Download project files</strong>
+          <small>
+            {project.zip}
+            {project.zipBytes != null ? ` · ${formatBytes(project.zipBytes)}` : ''}
+          </small>
+        </a>
+      )
+    }
+  </article>
+</Base>
