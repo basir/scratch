@@ -169,3 +169,5 @@ a { color: inherit; }
 @media (max-width: 680px) {
   .project-card { grid-template-columns: 1fr; }
 }
+
+.hashtags { margin-top: 1.5rem; color: var(--muted); line-height: 1.6; }

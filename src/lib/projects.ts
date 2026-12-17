@@ -5,6 +5,7 @@ export interface Project {
   slug: string
   title: string
   description: string
+  hashtags: string
   thumbnail: string | null
   zip: string | null
   zipBytes: number | null
@@ -71,6 +72,7 @@ export function getProjects(): Project[] {
         slug: entry.name,
         title: data.title || firstHeading(body) || entry.name,
         description: data.description || firstParagraph(body) || '',
+        hashtags: data.hashtags || '',
         thumbnail,
         zip,
         zipBytes,
