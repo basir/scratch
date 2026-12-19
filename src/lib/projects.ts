@@ -6,6 +6,7 @@ export interface Project {
   title: string
   description: string
   hashtags: string
+  scratchId?: string
   thumbnail: string | null
   zip: string | null
   zipBytes: number | null
@@ -73,6 +74,7 @@ export function getProjects(): Project[] {
         title: data.title || firstHeading(body) || entry.name,
         description: data.description || firstParagraph(body) || '',
         hashtags: data.hashtags || '',
+        scratchId: data.scratchId,
         thumbnail,
         zip,
         zipBytes,

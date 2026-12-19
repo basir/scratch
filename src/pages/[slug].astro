@@ -40,6 +40,9 @@ const zipHref = project.zip ? `${base}${project.slug}/${project.zip}` : null
         </a>
       )
     }
+    {project.scratchId && (
+      <p><a href={`https://scratch.mit.edu/projects/${project.scratchId}/`}>View the project on Scratch</a></p>
+    )}
     {project.hashtags && <p class="hashtags">{project.hashtags}</p>}
   </article>
 </Base>
